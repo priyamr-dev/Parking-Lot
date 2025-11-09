@@ -197,19 +197,27 @@ public class ParkingLotService {
         return activeTickets.isEmpty();
     }
     
-    private ParkingSlot findNearestAvailableSlot() {
+    protected ParkingSlot findNearestAvailableSlot() {
         return slots.stream()
                 .filter(slot -> !slot.isOccupied())
                 .findFirst()
                 .orElse(null);
     }
     
-    private boolean isCarAlreadyParked(String registrationNumber) {
+    protected boolean isCarAlreadyParked(String registrationNumber) {
         return activeTickets.values().stream()
                 .anyMatch(ticket -> ticket.getCar().getRegistrationNumber().equalsIgnoreCase(registrationNumber));
     }
     
-    private String generateTicketId() {
+    protected String generateTicketId() {
         return "TICKET_" + String.format("%06d", ++ticketCounter);
+    }
+    
+    protected Map<String, Ticket> getActiveTickets() {
+        return activeTickets;
+    }
+    
+    protected int getCapacity() {
+        return capacity;
     }
 }
